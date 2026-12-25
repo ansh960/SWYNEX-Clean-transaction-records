@@ -1,0 +1,14 @@
+metric,value,details
+input_rows,525,Rows in supplied raw CSV
+input_columns,8,Fields in supplied raw CSV
+exact_duplicate_rows_removed,25,Kept first occurrence of each exact duplicate row
+rows_after_exact_deduplication,500,Input rows minus exact duplicate rows
+repeated_order_id_rows_before_deduplication,50,Rows belonging to repeated order IDs
+distinct_repeated_order_ids_before_deduplication,25,Distinct order IDs appearing more than once
+invalid_date_rows_after_deduplication,10,Strict YYYY-MM-DD parsing failed
+missing_unit_price_rows_after_deduplication,8,unit_price is null
+quarantined_rows,17,Rows with invalid date and/or missing unit_price
+accepted_clean_rows,483,Rows retained in clean output
+returned_rows_in_clean_output,39,Returned rows retained; sales_amount set to zero
+non_returned_rows_in_clean_output,444,Non-returned rows with quantity × unit_price
+remaining_duplicate_order_ids_in_clean_output,0,Should be zero after exact duplicate removal and quarantine

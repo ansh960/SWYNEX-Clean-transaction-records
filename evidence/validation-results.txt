@@ -1,0 +1,22 @@
+SWYNEX TASK 01 - VALIDATION RESULTS
+===================================
+
+T01 - Normal input
+Expected: Process the supplied dataset, remove exact duplicate rows, quarantine rows with invalid dates or missing unit_price, and write a clean CSV plus quality log.
+Observed: PASS. Input=525; exact duplicates removed=25; after deduplication=500; quarantined=17; accepted clean rows=483.
+Evidence: output/quality-log.csv; output/clean-transactions.csv; evidence/duplicate-order-id-audit.csv.
+Reconciliation: 525 = 25 exact duplicate rows removed + 17 quarantined unique rows + 483 accepted clean rows.
+
+T02 - Missing input
+Expected: A missing input file raises a clear error and does not claim a successful output.
+Observed: PASS. A non-existent input path raised FileNotFoundError.
+Evidence: Automated test below; see src/clean_transactions.py for the implemented input check.
+
+T03 - Constraint violation
+Expected: A negative quantity is rejected by the documented validation rule.
+Observed: PASS. A synthetic record with quantity=-2 was identified as invalid.
+Evidence: Automated test below. This is a synthetic validation case and is not inserted into the supplied dataset.
+
+Notes:
+- Validation cases are recorded as PASS only because the checks above were actually executed.
+- Duplicate order IDs in this input are exact duplicate rows; first occurrence is retained.

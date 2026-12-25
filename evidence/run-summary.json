@@ -1,0 +1,9 @@
+{
+  "project": "SWYNEX Curriculum V2 Task 01 - Clean transaction records",
+  "source_rows": 525,
+  "exact_duplicate_rows_removed": 25,
+  "rows_after_deduplication": 500,
+  "quarantined_rows": 17,
+  "clean_rows": 483,
+  "reconciliation": "525 = 25 + 17 + 483"
+}
